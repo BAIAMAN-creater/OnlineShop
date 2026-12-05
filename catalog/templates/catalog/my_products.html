@@ -1,0 +1,30 @@
+{% extends "users/base.html" %}
+
+{% block title %}Мои товары{% endblock %}
+{% block main_class %}wide{% endblock %}
+
+{% block content %}
+<h1>Мои товары</h1>
+<p><a class="btn" href="{% url 'catalog:product_create' %}">Добавить товар</a></p>
+<div class="grid">
+    {% for product in products %}
+        <div class="product-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-photo">Нет фото</div>
+            {% endif %}
+            <div class="info">
+                <div>{{ product.name }}</div>
+                <div class="price">{{ product.price }} сом</div>
+                <p>
+                    <a href="{% url 'catalog:product_update' product.pk %}">Изменить</a> ·
+                    <a href="{% url 'catalog:product_delete' product.pk %}">Удалить</a>
+                </p>
+            </div>
+        </div>
+    {% empty %}
+        <p>Вы пока ничего не выставили на продажу.</p>
+    {% endfor %}
+</div>
+{% endblock %}

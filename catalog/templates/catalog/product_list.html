@@ -1,0 +1,25 @@
+{% extends "users/base.html" %}
+
+{% block title %}Каталог{% endblock %}
+{% block main_class %}wide{% endblock %}
+
+{% block content %}
+<h1>Каталог</h1>
+<div class="grid">
+    {% for product in products %}
+        <a class="product-card" href="{% url 'catalog:product_detail' product.pk %}">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-photo">Нет фото</div>
+            {% endif %}
+            <div class="info">
+                <div>{{ product.name }}</div>
+                <div class="price">{{ product.price }} сом</div>
+            </div>
+        </a>
+    {% empty %}
+        <p>Пока нет товаров.</p>
+    {% endfor %}
+</div>
+{% endblock %}

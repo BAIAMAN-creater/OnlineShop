@@ -1,0 +1,24 @@
+{% extends "users/base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+{% block main_class %}wide{% endblock %}
+
+{% block content %}
+<div class="card" style="display:flex; gap:28px; flex-wrap:wrap;">
+    <div style="flex:1 1 300px;">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                 style="width:100%; border-radius:10px;">
+        {% else %}
+            <div class="no-photo" style="border-radius:10px;">Нет фото</div>
+        {% endif %}
+    </div>
+    <div style="flex:1 1 300px;">
+        <h1>{{ product.name }}</h1>
+        <p class="price">{{ product.price }} сом</p>
+        {% if product.category %}<p>Категория: {{ product.category }}</p>{% endif %}
+        <p>Продавец: {{ product.seller.username }}</p>
+        <p>{{ product.description|linebreaksbr }}</p>
+    </div>
+</div>
+{% endblock %}
